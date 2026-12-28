@@ -45,7 +45,7 @@ document.getElementById('dias').textContent=Math.round((Date.UTC(hoy.getFullYear
 document.getElementById('abrir').onclick=function(){document.getElementById('tapa').hidden=true;document.getElementById('carta').hidden=false};
 
 var no=document.getElementById('no'),juego=document.getElementById('juego');
-no.onclick=function(){var x,y;do{x=Math.random()*(juego.clientWidth-no.offsetWidth);y=Math.random()*(juego.clientHeight-no.offsetHeight)}while(Math.hypot(x-no.offsetLeft,y-no.offsetTop)<60);no.style.left=x+'px';no.style.top=y+'px'};
+no.onclick=function(){var x,y,si=document.getElementById('si');do{x=Math.random()*(juego.clientWidth-no.offsetWidth);y=Math.random()*(juego.clientHeight-no.offsetHeight)}while(Math.hypot(x-no.offsetLeft,y-no.offsetTop)<60||(x<si.offsetLeft+si.offsetWidth+16&&x+no.offsetWidth>si.offsetLeft-16&&y<si.offsetTop+si.offsetHeight+16&&y+no.offsetHeight>si.offsetTop-16));no.style.left=x+'px';no.style.top=y+'px'};
 document.getElementById('si').onclick=function(){juego.hidden=true;var f=document.getElementById('final');f.hidden=false;f.scrollIntoView({behavior:'smooth'})};
 </script>
 </body>
